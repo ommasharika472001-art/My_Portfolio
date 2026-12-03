@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Student Registration | Netrokona University</title>
+<link rel="stylesheet" href="style.css?v=20261108-11" />
+</head>
+<body class="registration-page">
+
+  <div class="top-ribbon">🎓 Department of Computer Science &amp; Engineering — <strong>Netrokona University</strong></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark"><img src="assets/omma-photo.jpe" alt="" /></div>
+        <div class="brand-text">
+          <span class="brand-name">Omma Sharika Shama</span>
+        </div>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <ul>
+          <li><a href="index.html#home" class="nav-link">Home</a></li>
+          <li><a href="index.html#about" class="nav-link">About</a></li>
+          <li><a href="index.html#skills" class="nav-link">Skills</a></li>
+          <li><a href="index.html#projects" class="nav-link">Projects</a></li>
+          <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+          <li><a href="register.html" class="nav-link nav-cta">Student Registration</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="register-hero">
+    <div class="container">
+      <h1>University Registration Portal</h1>
+      <p>Register as a student at Netrokona University. We'll verify your Gmail address with a one-time code before your registration is finalized.</p>
+    </div>
+  </section>
+
+  <section class="section register-section">
+    <div class="container">
+      <div class="register-wrap">
+
+        <div class="register-form-col">
+
+          <div class="step-indicator">
+            <div class="step-dot active" id="stepDot1">1</div>
+            <div class="step-line" id="stepLine1"></div>
+            <div class="step-dot" id="stepDot2">2</div>
+            <div class="step-line" id="stepLine2"></div>
+            <div class="step-dot" id="stepDot3">✓</div>
+          </div>
+
+          <!-- ============ STEP 1: Registration details ============ -->
+          <form id="registerForm" class="register-form step-panel active" novalidate>
+            <div class="form-section-head">
+              <span class="form-section-icon" aria-hidden="true">01</span>
+              <div><h2>Personal information</h2><p>Share your details as they appear on your certificates.</p></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fullName">Full name</label>
+                <input type="text" id="fullName" name="fullName" required minlength="2" maxlength="100" autocomplete="name" placeholder="As per certificate" aria-describedby="fullNameError" />
+                <span class="error-msg" id="fullNameError"></span>
+              </div>
+              <div class="form-group">
+                <label for="fatherName">Father's name</label>
+                <input type="text" id="fatherName" name="fatherName" required maxlength="100" autocomplete="off" placeholder="Enter father's full name" aria-describedby="fatherNameError" />
+                <span class="error-msg" id="fatherNameError"></span>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="motherName">Mother's name</label>
+                <input type="text" id="motherName" name="motherName" required maxlength="100" autocomplete="off" placeholder="Enter mother's full name" aria-describedby="motherNameError" />
+                <span class="error-msg" id="motherNameError"></span>
+              </div>
+              <div class="form-group">
+                <label for="dateOfBirth">Date of birth</label>
+                <input type="date" id="dateOfBirth" name="dateOfBirth" required autocomplete="bday" aria-describedby="dateOfBirthError" />
+                <span class="error-msg" id="dateOfBirthError"></span>
+              </div>
+            </div>
+            <div class="form-row">
+              <fieldset class="form-group gender-field">
+                <legend>Gender</legend>
+                <div class="gender-options">
+                  <label><input type="radio" name="gender" value="male" required /> Male</label>
+                  <label><input type="radio" name="gender" value="female" /> Female</label>
+                  <label><input type="radio" name="gender" value="other" /> Other</label>
+                </div>
+                <span class="error-msg" id="genderError"></span>
+              </fieldset>
+              <div class="form-group">
+                <label for="nid">NID / Birth certificate no.</label>
+                <input type="text" id="nid" name="nid" required minlength="6" maxlength="20" autocomplete="off" placeholder="Identity document number" aria-describedby="nidError" />
+                <span class="error-msg" id="nidError"></span>
+              </div>
+            </div>
+
+            <div class="form-section-head">
+              <span class="form-section-icon" aria-hidden="true">02</span>
+              <div><h2>Contact information</h2><p>Use a Gmail address that you can access for verification.</p></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Gmail address</label>
+                <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@gmail.com" aria-describedby="emailError" />
+                <span class="error-msg" id="emailError"></span>
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone number</label>
+                <input type="tel" id="phone" name="phone" required inputmode="numeric" autocomplete="tel" pattern="01[3-9][0-9]{8}" maxlength="11" placeholder="01XXXXXXXXX" aria-describedby="phoneError" />
+                <span class="error-msg" id="phoneError"></span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="address">Present address</label>
+              <textarea id="address" name="address" required maxlength="300" autocomplete="street-address" rows="3" placeholder="House, road, city, district" aria-describedby="addressError"></textarea>
+              <span class="error-msg" id="addressError"></span>
+            </div>
+
+            <div class="form-section-head">
+              <span class="form-section-icon" aria-hidden="true">03</span>
+              <div><h2>Academic information</h2><p>Provide your university and previous examination details.</p></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="studentId">Student ID</label>
+                <input type="text" id="studentId" name="studentId" required maxlength="40" autocomplete="off" placeholder="e.g. CSE-2022-045" aria-describedby="studentIdError" />
+                <span class="error-msg" id="studentIdError"></span>
+              </div>
+              <div class="form-group">
+                <label for="department">Department</label>
+                <select id="department" name="department" required>
+                  <option value="">Select department</option>
+                  <option value="CSE">Computer Science &amp; Engineering</option>
+                  <option value="EEE">Electrical &amp; Electronic Engineering</option>
+                  <option value="BBA">Business Administration</option>
+                  <option value="ENG">English</option>
+                  <option value="Economics">Economics</option>
+                  <option value="Sociology">Sociology</option>
+                  <option value="Bangla">Bangla</option>
+                  <option value="Agriculture">Agriculture</option>
+                  <option value="Other">Other</option>
+                </select>
+                <span class="error-msg" id="departmentError"></span>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="semester">Year / Semester</label>
+                <select id="semester" name="semester" required>
+                  <option value="">Select semester</option>
+                  <option value="1st Year, 1st Semester">1st Year, 1st Semester</option>
+                  <option value="1st Year, 2nd Semester">1st Year, 2nd Semester</option>
+                  <option value="2nd Year, 1st Semester">2nd Year, 1st Semester</option>
+                  <option value="2nd Year, 2nd Semester">2nd Year, 2nd Semester</option>
+                  <option value="3rd Year, 1st Semester">3rd Year, 1st Semester</option>
+                  <option value="3rd Year, 2nd Semester">3rd Year, 2nd Semester</option>
+                  <option value="4th Year, 1st Semester">4th Year, 1st Semester</option>
+                  <option value="4th Year, 2nd Semester" selected>4th Year, 2nd Semester</option>
+                </select>
+                <span class="error-msg" id="semesterError"></span>
+              </div>
+              <div class="form-group">
+                <label for="academicSession">Academic session</label>
+                <input type="text" id="academicSession" name="academicSession" required maxlength="20" pattern="[0-9]{4}-[0-9]{4}" placeholder="e.g. 2022-2023" aria-describedby="academicSessionError" />
+                <span class="error-msg" id="academicSessionError"></span>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="sscGpa">SSC / O-Level GPA (out of 5)</label>
+                <input type="number" id="sscGpa" name="sscGpa" required min="0" max="5" step="0.01" inputmode="decimal" placeholder="e.g. 5.00" aria-describedby="sscGpaError" />
+                <span class="error-msg" id="sscGpaError"></span>
+              </div>
+              <div class="form-group">
+                <label for="hscGpa">HSC / A-Level GPA (out of 5)</label>
+                <input type="number" id="hscGpa" name="hscGpa" required min="0" max="5" step="0.01" inputmode="decimal" placeholder="e.g. 5.00" aria-describedby="hscGpaError" />
+                <span class="error-msg" id="hscGpaError"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required minlength="6" placeholder="At least 6 characters" />
+                <span class="error-msg" id="passwordError"></span>
+              </div>
+              <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" required minlength="6" placeholder="Re-enter your password" />
+                <span class="error-msg" id="confirmPasswordError"></span>
+              </div>
+            </div>
+
+            <div class="form-section-head">
+              <span class="form-section-icon" aria-hidden="true">04</span>
+              <div><h2>Photo &amp; declaration</h2><p>Finish with a recent passport-size photo and confirmation.</p></div>
+            </div>
+            <div class="photo-upload">
+              <div class="photo-preview" id="photoPreview" aria-hidden="true">+</div>
+              <div class="photo-upload-copy">
+                <label for="photo">Passport-size photo</label>
+                <input type="file" id="photo" name="photo" accept="image/jpeg,image/png" required aria-describedby="photoHelp photoError" />
+                <small id="photoHelp">JPG or PNG · up to 2 MB. Your image is resized before upload.</small>
+                <span class="error-msg" id="photoError"></span>
+              </div>
+            </div>
+            <p class="form-privacy-note">Your registration details and photo are stored in the private Firebase registration database for verification and processing. Your password is hashed, and student details are not sent to Telegram.</p>
+            <div class="declaration-row">
+              <input type="checkbox" id="declaration" name="declaration" required aria-describedby="declarationError" />
+              <label for="declaration">I confirm that the information provided is true and consent to its storage for processing this registration.</label>
+            </div>
+            <span class="error-msg declaration-error" id="declarationError"></span>
+
+            <button type="submit" class="btn btn-primary" id="registerBtn">Continue &amp; Send Verification Code</button>
+            <p class="error-msg form-level-error" id="registerFormError" role="alert"></p>
+          </form>
+
+          <!-- ============ STEP 2: OTP verification ============ -->
+          <form id="verifyForm" class="register-form step-panel" novalidate>
+            <p style="margin:0; color: var(--text-muted); font-size: 0.9rem;">
+              We've sent a 6-digit verification code to <strong id="verifyEmailLabel">your Gmail address</strong>.
+              Enter it below to confirm your registration.
+            </p>
+
+            <div class="form-group">
+              <label for="otpInput1">Verification Code</label>
+              <div class="otp-inputs">
+                <input type="text" inputmode="numeric" maxlength="1" class="otp-box" id="otpInput1" />
+                <input type="text" inputmode="numeric" maxlength="1" class="otp-box" id="otpInput2" />
+                <input type="text" inputmode="numeric" maxlength="1" class="otp-box" id="otpInput3" />
+                <input type="text" inputmode="numeric" maxlength="1" class="otp-box" id="otpInput4" />
+                <input type="text" inputmode="numeric" maxlength="1" class="otp-box" id="otpInput5" />
+                <input type="text" inputmode="numeric" maxlength="1" class="otp-box" id="otpInput6" />
+              </div>
+              <span class="error-msg" id="otpError"></span>
+            </div>
+
+            <div class="resend-row">
+              <span id="resendTimerText">You can resend the code in <strong id="resendCountdown">60</strong>s</span>
+              <button type="button" class="resend-link" id="resendBtn" disabled>Resend Code</button>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="verifyBtn">Verify &amp; Complete Registration</button>
+            <p class="error-msg form-level-error" id="verifyFormError" role="alert"></p>
+          </form>
+
+          <!-- ============ STEP 3: Success ============ -->
+          <div class="register-form step-panel" id="successPanel" style="text-align:center; gap:0.6rem;">
+            <div style="font-size:2.6rem;">✅</div>
+            <h2 style="font-size:1.3rem;">Registration Complete!</h2>
+            <p class="success-msg" id="finalSuccessMsg" style="margin:0;"></p>
+            <a href="index.html" class="btn btn-primary" style="margin-top:1rem; align-self:center;">Back to Portfolio</a>
+          </div>
+
+        </div>
+
+        <aside class="register-aside">
+          <div class="aside-card">
+            <h3>🔒 Why we verify your Gmail</h3>
+            <p>Email verification confirms the inbox really belongs to you before your student account is activated, preventing fake or mistyped registrations.</p>
+          </div>
+          <div class="aside-card">
+            <h3>📧 Didn't get the code?</h3>
+            <p>Check the Gmail address you entered and request a new code once the 60-second timer ends.</p>
+          </div>
+          <div class="aside-card">
+            <h3>🎓 Who can register</h3>
+            <p>This portal is intended for currently enrolled Netrokona University students with a valid Gmail account.</p>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <h3>Omma Sharika Shama</h3>
+          <p>CSE Student, Netrokona University</p>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-icon-link" aria-label="GitHub" data-social="github" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.3-1.69-1.3-1.69-1.07-.73.08-.72.08-.72 1.18.08 1.8 1.21 1.8 1.21 1.05 1.8 2.75 1.28 3.42.98.11-.76.41-1.28.75-1.57-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.2-3.1-.12-.29-.52-1.47.11-3.06 0 0 .98-.31 3.2 1.18a11.1 11.1 0 0 1 5.82 0c2.22-1.5 3.2-1.18 3.2-1.18.63 1.59.23 2.77.11 3.06.75.81 1.2 1.84 1.2 3.1 0 4.43-2.68 5.4-5.24 5.69.42.36.8 1.06.8 2.14v3.18c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span class="sr-only">GitHub</span></a>
+          <a href="#" class="social-icon-link" aria-label="LinkedIn" data-social="linkedin" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span class="sr-only">LinkedIn</span></a>
+          <a href="#" aria-label="Facebook" data-social="facebook" hidden>Facebook</a>
+        </div>
+      </div>
+      <p class="footer-bottom">&copy; 2026 Omma Sharika Shama. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="config.js?v=20261107"></script>
+  <script src="script.js?v=20261108-11"></script>
+</body>
+</html>

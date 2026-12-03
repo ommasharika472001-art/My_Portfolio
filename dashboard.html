@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Dashboard | Omma Sharika Shama</title>
+    <link rel="stylesheet" href="style.css?v=20261107-8" />
+  </head>
+  <body>
+    <div class="top-ribbon">🎓 Department of Computer Science &amp; Engineering — <strong>Netrokona University</strong></div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <div class="brand-mark"><img src="assets/omma-photo.jpe" alt="" /></div>
+          <div class="brand-text">
+            <span class="brand-name">Omma Sharika Shama</span>
+          </div>
+        </div>
+
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html#home" class="nav-link">Home</a></li>
+            <li><a href="register.html" class="nav-link">Registration</a></li>
+            <li><a href="admin.html" class="nav-link">Admin</a></li>
+            <li><button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="dashboard-shell">
+      <div class="container">
+        <section class="dashboard-header">
+          <div>
+            <span class="section-eyebrow">USER PORTAL</span>
+            <h1>Student Dashboard</h1>
+          </div>
+          <a href="index.html" class="btn btn-primary">Return to Portfolio</a>
+        </section>
+
+        <section class="stats-grid">
+          <article class="stat-card accent">
+            <span class="stat-label">Profile Status</span>
+            <strong id="profileStatus">Active</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Department</span>
+            <strong id="profileDepartment">CSE</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Semester</span>
+            <strong id="profileSemester">4th Year, 2nd Semester</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Interests</span>
+            <strong id="profileInterests">Web Development</strong>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-head">
+              <h2>Student Profile</h2>
+            </div>
+            <div class="profile-card">
+              <div class="avatar-ring small">
+                <img class="avatar-photo" src="assets/omma-photo.jpe" alt="Student portrait" />
+              </div>
+              <div>
+                <h3 id="profileName">Omma Sharika Shama</h3>
+                <p id="profileTitle">Computer Science &amp; Engineering Student</p>
+                <ul class="detail-list">
+                  <li><span>University</span><strong id="profileUniversity">Netrokona University</strong></li>
+                  <li><span>Country</span><strong>Bangladesh</strong></li>
+                  <li><span>Email</span><strong id="profileEmail">omma.sharika@example.com</strong></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <h2>Project Registration</h2>
+            </div>
+            <form id="projectForm" class="stack-form">
+              <div class="form-row two-col">
+                <div class="form-group">
+                  <label for="projectTitle">Project title</label>
+                  <input type="text" id="projectTitle" name="projectTitle" required />
+                </div>
+                <div class="form-group">
+                  <label for="projectCategory">Category</label>
+                  <select id="projectCategory" name="projectCategory" required>
+                    <option value="">Select category</option>
+                    <option value="Web App">Web App</option>
+                    <option value="Academic Project">Academic Project</option>
+                    <option value="Frontend UI">Frontend UI</option>
+                    <option value="Tool">Tool</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="projectDemo">Demo or live URL</label>
+                <input type="url" id="projectDemo" name="projectDemo" placeholder="https://example.com" />
+              </div>
+
+              <div class="form-group">
+                <label for="projectDescription">Project summary</label>
+                <textarea id="projectDescription" name="projectDescription" rows="5" required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Submit project</button>
+              <p id="projectMessage" class="form-status" aria-live="polite"></p>
+            </form>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Recent project submissions</h2>
+          </div>
+          <div id="projectList" class="project-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <script src="config.js?v=20261107"></script>
+    <script src="script.js"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>

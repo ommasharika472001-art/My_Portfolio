@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | Omma Sharika Shama</title>
+    <link rel="stylesheet" href="style.css?v=20261107-8" />
+  </head>
+  <body>
+    <div class="top-ribbon">🎓 Department of Computer Science &amp; Engineering — <strong>Netrokona University</strong></div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <div class="brand-mark"><img src="assets/omma-photo.jpe" alt="" /></div>
+          <div class="brand-text">
+            <span class="brand-name">Omma Sharika Shama</span>
+          </div>
+        </div>
+
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html#home" class="nav-link">Home</a></li>
+            <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+            <li><button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="dashboard-shell">
+      <div class="container">
+        <section class="dashboard-header">
+          <div>
+            <span class="section-eyebrow">ADMIN PANEL</span>
+            <h1>Portfolio &amp; project admin</h1>
+          </div>
+          <a href="index.html" class="btn btn-primary">Open portfolio</a>
+        </section>
+
+        <section class="stats-grid">
+          <article class="stat-card accent">
+            <span class="stat-label">Total submissions</span>
+            <strong id="totalProjects">0</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Contact requests</span>
+            <strong id="totalMessages">0</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Backend status</span>
+            <strong id="backendStatus">Checking…</strong>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel wide">
+            <div class="panel-head">
+              <h2>Project submissions</h2>
+            </div>
+            <div id="adminProjectTable" class="table-wrap"></div>
+          </article>
+        </section>
+      </div>
+    </main>
+
+    <script src="config.js?v=20261107"></script>
+    <script src="script.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

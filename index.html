@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeatherSense | Premium Forecast</title>
+  <link rel="stylesheet" href="style.css?v=20261107-2">
+</head>
+<body class="theme-dark">
+  <div class="sky-scene" aria-hidden="true">
+    <div class="sun-orb"></div>
+    <div class="moon-orb"></div>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+  </div>
+
+  <div class="page-shell">
+    <aside class="sidebar">
+      <div class="brand-block">
+        <div class="brand" aria-label="WeatherSense logo">
+          <span class="brand-mark">W</span>
+          <span>WeatherSense</span>
+        </div>
+        <span class="live-badge">Live</span>
+      </div>
+
+      <nav class="menu-panel" aria-label="Main menu">
+        <button type="button" class="nav-btn active" data-view="overview">Overview</button>
+        <button type="button" class="nav-btn" data-view="search">Search</button>
+        <button type="button" class="nav-btn" data-view="alerts">Alerts</button>
+        <button type="button" class="nav-btn" data-view="settings">Settings</button>
+      </nav>
+
+      <div class="saved-panel">
+        <div class="panel-heading">
+          <h3>Saved cities</h3>
+          <button id="reset-cities" class="ghost-btn" type="button">Reset</button>
+        </div>
+
+        <form id="add-city-form" class="add-city-form" novalidate>
+          <input id="add-city-input" type="text" placeholder="Add city" aria-label="Add city">
+          <button type="submit" class="primary-btn small">Add</button>
+        </form>
+
+        <div id="saved-cities" class="city-list" aria-live="polite"></div>
+      </div>
+
+      <div class="settings-panel">
+        <div class="panel-heading">
+          <h3>Settings</h3>
+        </div>
+
+        <label class="toggle-row">
+          <span>Dark mode</span>
+          <button id="theme-toggle" class="switch" type="button" aria-label="Toggle theme">
+            <span class="switch-knob"></span>
+          </button>
+        </label>
+
+        <label class="select-row" for="theme-mode-select">
+          <span>Theme mode</span>
+          <select id="theme-mode-select">
+            <option value="auto">Automatic</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+
+        <label class="select-row" for="temperature-unit">
+          <span>Temperature</span>
+          <select id="temperature-unit">
+            <option value="C">Celsius</option>
+            <option value="F">Fahrenheit</option>
+          </select>
+        </label>
+
+        <label class="select-row" for="time-format">
+          <span>Time format</span>
+          <select id="time-format">
+            <option value="12">12-hour</option>
+            <option value="24">24-hour</option>
+          </select>
+        </label>
+
+        <label class="toggle-row checkbox-row" for="alert-toggle">
+          <span>Weather alerts</span>
+          <input id="alert-toggle" type="checkbox" checked>
+        </label>
+
+        <label class="alarm-row" for="alarm-time">
+          <span>Alarm</span>
+          <input id="alarm-time" type="time">
+        </label>
+
+        <button id="set-alarm-btn" class="primary-btn small" type="button">Set alarm</button>
+        <p id="alarm-status" class="alarm-status" role="status" aria-live="polite">No alarm set</p>
+        <button id="stop-alarm-btn" class="stop-alarm-btn" type="button" hidden>Stop alarm sound</button>
+        <button id="about-button" class="ghost-btn about-button" type="button">About WeatherSense</button>
+      </div>
+    </aside>
+
+    <main class="dashboard">
+      <header class="topbar">
+        <form id="search-form" class="search" novalidate>
+          <label for="city-input" class="visually-hidden">City name</label>
+          <input type="text" id="city-input" name="city" placeholder="Search a city, e.g. Dhaka" autocomplete="off">
+          <div id="city-suggestions" class="city-suggestions hidden" role="listbox" aria-label="City suggestions"></div>
+          <button type="submit" id="search-btn">Search</button>
+        </form>
+
+        <div class="clock-box" aria-live="polite">
+          <span id="clock-time">--:--:--</span>
+          <span id="date-label">-- -- --</span>
+          <span id="timezone-label">Local timezone</span>
+        </div>
+      </header>
+
+      <div id="alert-banner" class="alert-banner hidden" role="alert" aria-live="polite"></div>
+      <p id="loading" class="status loading" role="status" aria-live="polite" hidden>Loading weather information...</p>
+      <p id="error" class="status error" role="alert" hidden></p>
+
+      <div id="overview-panel" class="view-panel">
+        <section class="hero-panel">
+          <div class="hero-copy">
+            <p class="eyebrow">Current conditions</p>
+            <h1 id="city-name">Dhaka</h1>
+            <div class="temp-line">
+              <span id="temperature">--</span>
+              <span class="unit">°C</span>
+            </div>
+            <div class="condition-row">
+              <span id="weather-icon-badge" class="condition-badge">☀️</span>
+              <span id="condition">Clear sky</span>
+            </div>
+            <p id="country" class="country">Bangladesh</p>
+            <p id="today-range" class="today-range">Today: --° / --°</p>
+          </div>
+
+          <div class="hero-visual">
+            <div class="icon-wrap">
+              <img id="weather-icon" src="" alt="Weather icon">
+            </div>
+            <div class="sun-cycle">
+              <div class="cycle-item">
+                <span>Sunrise</span>
+                <strong id="sunrise-time">--:--</strong>
+              </div>
+              <div class="cycle-item">
+                <span>Sunset</span>
+                <strong id="sunset-time">--:--</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="metrics-grid">
+          <article class="metric-card">
+            <span class="metric-label">Humidity</span>
+            <strong id="humidity">--%</strong>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Wind</span>
+            <strong id="wind">-- km/h</strong>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Feels like</span>
+            <strong id="feels-like">--°C</strong>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Pressure</span>
+            <strong id="pressure">-- hPa</strong>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Wind direction</span>
+            <strong id="wind-direction">--</strong>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Visibility</span>
+            <strong id="visibility">-- km</strong>
+          </article>
+        </section>
+
+        <section class="city-overview-panel" aria-labelledby="saved-locations-heading">
+          <div class="panel-header">
+            <h3 id="saved-locations-heading">Saved locations</h3>
+            <button type="button" id="refresh-cities" class="ghost-btn" aria-label="Refresh saved city weather">Refresh</button>
+          </div>
+          <div id="saved-city-weather" class="city-weather-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="week-panel">
+          <div class="panel-header">
+            <h3>7-day forecast</h3>
+            <span class="forecast-caption">High / low</span>
+          </div>
+          <div id="week-forecast" class="week-forecast"></div>
+        </section>
+
+        <section class="chart-panel">
+          <div class="panel-header">
+            <h3>Weekly temperature</h3>
+            <div class="range-tag">
+              <span class="dot dot-hot"></span>
+              <span id="temp-range">--°C to --°C</span>
+            </div>
+          </div>
+          <div class="chart-key" aria-label="Temperature chart legend">
+            <span><i class="key-high"></i>Daily high</span>
+            <span><i class="key-low"></i>Daily low</span>
+          </div>
+          <svg id="temperature-chart" viewBox="0 0 520 200" preserveAspectRatio="none" aria-label="Weekly temperature chart"></svg>
+        </section>
+
+        <section class="sub-grid">
+          <article class="chart-panel">
+            <div class="panel-header">
+              <h3>Humidity trend</h3>
+            </div>
+            <svg id="humidity-chart" viewBox="0 0 340 170" preserveAspectRatio="none" aria-label="Humidity chart"></svg>
+          </article>
+
+          <article class="chart-panel">
+            <div class="panel-header">
+              <h3>Wind trend</h3>
+            </div>
+            <svg id="wind-chart" viewBox="0 0 340 170" preserveAspectRatio="none" aria-label="Wind chart"></svg>
+          </article>
+
+          <article class="chart-panel">
+            <div class="panel-header">
+              <h3>Pressure trend</h3>
+            </div>
+            <svg id="pressure-chart" viewBox="0 0 340 170" preserveAspectRatio="none" aria-label="Pressure chart"></svg>
+          </article>
+        </section>
+
+      </div>
+
+      <section id="search-page" class="detail-page hidden">
+        <div class="page-header">
+          <div>
+            <p class="eyebrow">Search result</p>
+            <h2 id="detail-city-name">City</h2>
+          </div>
+          <div class="detail-actions">
+            <button type="button" id="save-search-city" class="primary-btn small">Save city</button>
+            <button type="button" id="back-to-overview" class="ghost-btn">Back to dashboard</button>
+          </div>
+        </div>
+
+        <div class="detail-summary">
+          <div>
+            <span class="detail-label">Temperature</span>
+            <div class="temp-line">
+              <span id="detail-temperature">--</span>
+              <span class="unit">°C</span>
+            </div>
+          </div>
+          <div class="detail-reads">
+            <span id="detail-condition" class="detail-condition">--</span>
+            <span id="detail-country" class="detail-country">--</span>
+            <span id="detail-today-range" class="detail-country">Today: --° / --°</span>
+          </div>
+        </div>
+
+        <div class="detail-grid">
+          <article class="metric-card"><span class="metric-label">Humidity</span><strong id="detail-humidity">--%</strong></article>
+          <article class="metric-card"><span class="metric-label">Wind</span><strong id="detail-wind">-- km/h</strong></article>
+          <article class="metric-card"><span class="metric-label">Feels like</span><strong id="detail-feels-like">--°C</strong></article>
+          <article class="metric-card"><span class="metric-label">Pressure</span><strong id="detail-pressure">-- hPa</strong></article>
+          <article class="metric-card"><span class="metric-label">Wind direction</span><strong id="detail-wind-direction">--</strong></article>
+          <article class="metric-card"><span class="metric-label">Visibility</span><strong id="detail-visibility">-- km</strong></article>
+        </div>
+
+        <section class="week-panel detail-week-panel">
+          <div class="panel-header"><h3>7-day forecast</h3><span class="forecast-caption">High / low</span></div>
+          <div id="detail-week-forecast" class="week-forecast"></div>
+        </section>
+
+        <section class="chart-panel detail-temperature-panel">
+          <div class="panel-header">
+            <h3>Weekly temperature</h3>
+            <span id="detail-temp-range" class="range-tag">--</span>
+          </div>
+          <div class="chart-key" aria-label="Temperature chart legend"><span><i class="key-high"></i>Daily high</span><span><i class="key-low"></i>Daily low</span></div>
+          <svg id="detail-temperature-chart" viewBox="0 0 520 200" preserveAspectRatio="none" aria-label="Search city weekly temperature chart"></svg>
+        </section>
+
+        <section class="sub-grid detail-sub-grid">
+          <article class="chart-panel"><div class="panel-header"><h3>Humidity trend</h3></div><svg id="detail-humidity-chart" viewBox="0 0 340 170" preserveAspectRatio="none" aria-label="Search city humidity chart"></svg></article>
+          <article class="chart-panel"><div class="panel-header"><h3>Wind trend</h3></div><svg id="detail-wind-chart" viewBox="0 0 340 170" preserveAspectRatio="none" aria-label="Search city wind chart"></svg></article>
+          <article class="chart-panel"><div class="panel-header"><h3>Pressure trend</h3></div><svg id="detail-pressure-chart" viewBox="0 0 340 170" preserveAspectRatio="none" aria-label="Search city pressure chart"></svg></article>
+        </section>
+      </section>
+
+      <section id="alerts-page" class="detail-page hidden" aria-labelledby="alerts-page-heading">
+        <div class="page-header">
+          <div><p class="eyebrow">Weather watch</p><h2 id="alerts-page-heading">Weather alerts</h2></div>
+          <button type="button" id="alerts-back-button" class="ghost-btn">Back to dashboard</button>
+        </div>
+        <div id="weather-alert-list" class="weather-alert-list" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="about-dialog" class="about-dialog">
+    <div class="page-header">
+      <div><p class="eyebrow">Weather application</p><h2>WeatherSense</h2></div>
+      <button type="button" id="close-about" class="ghost-btn" aria-label="Close about dialog">Close</button>
+    </div>
+    <p>WeatherSense is a weather dashboard for comparing saved cities and exploring their current conditions and seven-day forecasts.</p>
+    <p>Weather data is provided by Open-Meteo. Forecast values depend on API availability and coverage for each location.</p>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
