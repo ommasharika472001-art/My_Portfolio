@@ -1,0 +1,74 @@
+{
+  "users": [
+    {
+      "fullName": "Test Student",
+      "studentId": "CSE-2024-001",
+      "department": "CSE",
+      "semester": "4th Year, 1st Semester",
+      "email": "demo.student@gmail.com",
+      "passwordHash": "$2a$10$o4zDDpb5VvRtnD677kcd/.oZCx7H5KN0uif7.i6ekg8sGQ5AmjRci",
+      "verified": true,
+      "otpCode": null,
+      "otpExpiresAt": null,
+      "createdAt": "2026-11-06T00:59:35.971Z",
+      "verifiedAt": "2026-11-06T00:59:40.201Z"
+    },
+    {
+      "fullName": "Demo User",
+      "studentId": "CSE-2022-001",
+      "department": "CSE",
+      "semester": "4th Year 1st Semester",
+      "email": "demo.user@gmail.com",
+      "passwordHash": "$2a$10$VHupPetTl3/0XyvPc66zleaBC2d7uuFo3Hi7kC.R0/Dx6zDkcV3OK",
+      "verified": true,
+      "otpCode": null,
+      "otpExpiresAt": null,
+      "createdAt": "2026-11-06T06:15:22.784Z",
+      "verifiedAt": "2026-11-06T06:15:40.246Z"
+    },
+    {
+      "fullName": "Fresh User",
+      "studentId": "CSE-2024-002",
+      "department": "CSE",
+      "semester": "4th Year, 1st Semester",
+      "email": "fresh.user@gmail.com",
+      "passwordHash": "$2a$10$/5A1cjWaYsUIVmUztzJOfOB2ZJOG60oHVKPPzKMiA5TrVmwDmO/vu",
+      "verified": true,
+      "otpCode": null,
+      "otpExpiresAt": null,
+      "createdAt": "2026-11-06T14:11:09.450Z",
+      "verifiedAt": "2026-11-06T14:11:16.812Z"
+    },
+    {
+      "fullName": "Omma Sharika Shama",
+      "studentId": "4564",
+      "department": "CSE",
+      "semester": "4th Year, 2nd Semester",
+      "email": "shama472001@gmail.com",
+      "passwordHash": "$2a$10$yif53H..XQMneHpi30Q8YOHTMgJQ.qp/I029Smt6DuAfz2HRJHWA2",
+      "verified": false,
+      "otpCode": "272894",
+      "otpExpiresAt": 1793996886261,
+      "createdAt": "2026-11-06T20:18:06.261Z"
+    }
+  ],
+  "projectSubmissions": [
+    {
+      "id": "9911b345-d576-4e80-94ad-165ab19f57f6",
+      "title": "Portfolio Dashboard",
+      "category": "Web App",
+      "description": "A dashboard for managing project submissions and admin insights.",
+      "demoUrl": "dashboard.html",
+      "createdAt": "2026-11-06T20:09:25.392Z"
+    }
+  ],
+  "contactMessages": [
+    {
+      "id": "af151ef6-ab0e-4093-87f4-c83af54b836e",
+      "name": "Demo Visitor",
+      "email": "demo.user@gmail.com",
+      "message": "I would like to collaborate on a portfolio project.",
+      "createdAt": "2026-11-06T20:09:27.385Z"
+    }
+  ]
+}
